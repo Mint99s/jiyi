@@ -6,6 +6,7 @@
 
 import pygame
 import random
+import math
 from typing import Dict, Any, List
 from .base_state import BaseState
 
@@ -128,7 +129,7 @@ class SoundClueState(BaseState):
             buf = bytearray()
             for i in range(n_samples):
                 t = float(i) / sample_rate
-                value = int(128 + 127 * pygame.math.sin(2 * 3.14159 * frequency * t))
+                value = int(128 + 127 * math.sin(2 * 3.14159 * frequency * t))
                 buf.append(value)
             
             sound = pygame.mixer.Sound(buffer=bytes(buf))

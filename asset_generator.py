@@ -6,6 +6,7 @@
 
 import pygame
 import random
+import math
 from pathlib import Path
 from typing import Dict, Any, Tuple, List
 from config import GameConfig
@@ -156,8 +157,8 @@ class AssetGenerator:
         
         for i in range(8):
             angle = i * (3.14159 / 4)
-            x = center_x + int(120 * pygame.math.cos(angle))
-            y = center_y + int(120 * pygame.math.sin(angle))
+            x = center_x + int(120 * math.cos(angle))
+            y = center_y + int(120 * math.sin(angle))
             pygame.draw.circle(surface, (255, 255, 220), (x, y), 15)
     
     def _draw_library_decorations(self, surface: pygame.Surface, width: int, height: int):
@@ -209,7 +210,7 @@ class AssetGenerator:
             pygame.draw.rect(surface, portrait_colors[i], (x + 10, y + 10, 140, 180))
             
             pygame.draw.circle(surface, (255, 255, 255), (x + 70, y + 60), 25)
-            pygame.draw.ellipse(surface, (100, 100, 100), (x + 70, y + 130), 35, 40)
+            pygame.draw.ellipse(surface, (100, 100, 100), (x + 35, y + 90, 70, 80))
         
         pygame.draw.rect(surface, (139, 69, 19), (100, height - 200, width-200, 150))
         for i in range(3):
@@ -227,8 +228,8 @@ class AssetGenerator:
         
         for i in range(4):
             angle = i * (3.14159 / 2)
-            x = center_x + int(300 * pygame.math.cos(angle))
-            y = center_y + int(300 * pygame.math.sin(angle))
+            x = center_x + int(300 * math.cos(angle))
+            y = center_y + int(300 * math.sin(angle))
             pygame.draw.rect(surface, (255, 215, 0), (x - 20, y - 20, 40, 40), 3)
         
         pygame.draw.rect(surface, (60, 60, 100), (0, height - 150, width, 150))
@@ -246,15 +247,15 @@ class AssetGenerator:
         
         for i in range(6):
             angle = i * (3.14159 / 3)
-            x = center_x + int(180 * pygame.math.cos(angle))
-            y = center_y + int(180 * pygame.math.sin(angle))
+            x = center_x + int(180 * math.cos(angle))
+            y = center_y + int(180 * math.sin(angle))
             pygame.draw.circle(surface, (255, 255, 200), (x, y), 30)
             pygame.draw.circle(surface, (255, 215, 0), (x, y), 25, 3)
         
         for i in range(20):
             angle = i * (3.14159 / 10)
-            x = center_x + int(320 * pygame.math.cos(angle))
-            y = center_y + int(320 * pygame.math.sin(angle))
+            x = center_x + int(320 * math.cos(angle))
+            y = center_y + int(320 * math.sin(angle))
             pygame.draw.circle(surface, (255, 255, 255), (x, y), 10)
     
     def _draw_room_name(self, surface: pygame.Surface, room_name: str, width: int, height: int):
@@ -483,10 +484,10 @@ class AssetGenerator:
             pygame.draw.circle(surface, color, (30, 30), 20)
             for i in range(8):
                 angle = i * (3.14159 / 4)
-                x1 = 30 + int(22 * pygame.math.cos(angle))
-                y1 = 30 + int(22 * pygame.math.sin(angle))
-                x2 = 30 + int(28 * pygame.math.cos(angle))
-                y2 = 30 + int(28 * pygame.math.sin(angle))
+                x1 = 30 + int(22 * math.cos(angle))
+                y1 = 30 + int(22 * math.sin(angle))
+                x2 = 30 + int(28 * math.cos(angle))
+                y2 = 30 + int(28 * math.sin(angle))
                 pygame.draw.line(surface, color, (x1, y1), (x2, y2), 3)
         
         elif symbol_name == 'symbol_moon':
@@ -497,12 +498,12 @@ class AssetGenerator:
             points = []
             for i in range(5):
                 angle = i * (2 * 3.14159 / 5) - 3.14159 / 2
-                x = 30 + int(25 * pygame.math.cos(angle))
-                y = 30 + int(25 * pygame.math.sin(angle))
+                x = 30 + int(25 * math.cos(angle))
+                y = 30 + int(25 * math.sin(angle))
                 points.append((x, y))
                 angle = angle + (3.14159 / 5)
-                x = 30 + int(12 * pygame.math.cos(angle))
-                y = 30 + int(12 * pygame.math.sin(angle))
+                x = 30 + int(12 * math.cos(angle))
+                y = 30 + int(12 * math.sin(angle))
                 points.append((x, y))
             pygame.draw.polygon(surface, color, points)
         
@@ -533,8 +534,8 @@ class AssetGenerator:
             pygame.draw.circle(surface, color, (30, 30), 8)
             for i in range(6):
                 angle = i * (3.14159 / 3)
-                x = 30 + int(15 * pygame.math.cos(angle))
-                y = 30 + int(15 * pygame.math.sin(angle))
+                x = 30 + int(15 * math.cos(angle))
+                y = 30 + int(15 * math.sin(angle))
                 pygame.draw.circle(surface, color, (x, y), 10)
         
         image_path = f'assets/symbols/{symbol_name}.png'

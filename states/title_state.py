@@ -5,6 +5,7 @@
 """
 
 import pygame
+import math
 from .base_state import BaseState
 
 
@@ -139,16 +140,16 @@ class TitleState(BaseState):
         """绘制背景装饰"""
         for i in range(20):
             x = int((i * 120 + self.title_animation * 50) % (width + 100)) - 50
-            y = int(height // 2 + pygame.math.sin(self.title_animation + i) * 50)
+            y = int(height // 2 + math.sin(self.title_animation + i) * 50)
             pygame.draw.circle(screen, (255, 255, 255, 128), (x, y), 
-                             int(10 + pygame.math.sin(self.title_animation + i * 0.5) * 5))
+                             int(10 + math.sin(self.title_animation + i * 0.5) * 5))
     
     def _draw_title(self, screen: pygame.Surface, width: int, height: int):
         """绘制标题"""
         title_y = height // 3
         subtitle_y = title_y + 100
         
-        title_y_offset = int(pygame.math.sin(self.title_animation) * 10)
+        title_y_offset = int(math.sin(self.title_animation) * 10)
         
         if 'title' in self.config.fonts:
             title = self.config.fonts['title'].render('记忆宫殿', True, (70, 70, 120))
