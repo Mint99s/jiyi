@@ -106,14 +106,54 @@ class DialogueState(BaseState):
         screen.blit(dim_surface, (0, 0))
     
     def _draw_dialogue_box(self, screen: pygame.Surface):
-        """绘制对话框"""
+        """绘制精美对话框"""
         if self.dialogue_box_rect:
-            pygame.draw.rect(screen, (240, 240, 240), self.dialogue_box_rect, border_radius=15)
-            pygame.draw.rect(screen, (100, 100, 100), self.dialogue_box_rect, 3, border_radius=15)
+            self.draw_panel(screen, self.dialogue_box_rect, style='glass', alpha=240)
             
-            pygame.draw.line(screen, (100, 100, 100), 
-                           (self.dialogue_box_rect.left + 20, self.dialogue_box_rect.top + 50),
-                           (self.dialogue_box_rect.right - 20, self.dialogue_box_rect.top + 50), 2)
+            if self.dialogue_box_rect.width > 40 and self.dialogue_box_rect.height > 40:
+                indicator_rect = pygame.Rect(
+                    self.dialogue_box_rect.centerx - 15,
+                    self.dialogue_box_rect.top - 15,
+                    30,
+                    20
+                )
+                pygame.draw.polygon(screen, (150, 180, 220), 
+                                   [(indicator_rect.left, indicator_rect.bottom),
+                                    (indicator_rect.centerx, indicator_rect.top),
+                                    (indicator_rect.right, indicator_rect.bottom)])
+            
+            pygame.draw.line(screen, (150, 180, 220), 
+                           (self.dialogue_box_rect.left + 30, self.dialogue_box_rect.top + 55),
+                           (self.dialogue_box_rect.right - 30, self.dialogue_box_rect.top + 55), 2)
+            
+            corner_size = 20
+            pygame.draw.line(screen, (100, 149, 237), 
+                           (self.dialogue_box_rect.left + 10, self.dialogue_box_rect.top + 10),
+                           (self.dialogue_box_rect.left + 10, self.dialogue_box_rect.top + corner_size), 3)
+            pygame.draw.line(screen, (100, 149, 237), 
+                           (self.dialogue_box_rect.left + 10, self.dialogue_box_rect.top + 10),
+                           (self.dialogue_box_rect.left + corner_size, self.dialogue_box_rect.top + 10), 3)
+            
+            pygame.draw.line(screen, (100, 149, 237), 
+                           (self.dialogue_box_rect.right - 10, self.dialogue_box_rect.top + 10),
+                           (self.dialogue_box_rect.right - 10, self.dialogue_box_rect.top + corner_size), 3)
+            pygame.draw.line(screen, (100, 149, 237), 
+                           (self.dialogue_box_rect.right - 10, self.dialogue_box_rect.top + 10),
+                           (self.dialogue_box_rect.right - corner_size, self.dialogue_box_rect.top + 10), 3)
+            
+            pygame.draw.line(screen, (100, 149, 237), 
+                           (self.dialogue_box_rect.left + 10, self.dialogue_box_rect.bottom - 10),
+                           (self.dialogue_box_rect.left + 10, self.dialogue_box_rect.bottom - corner_size), 3)
+            pygame.draw.line(screen, (100, 149, 237), 
+                           (self.dialogue_box_rect.left + 10, self.dialogue_box_rect.bottom - 10),
+                           (self.dialogue_box_rect.left + corner_size, self.dialogue_box_rect.bottom - 10), 3)
+            
+            pygame.draw.line(screen, (100, 149, 237), 
+                           (self.dialogue_box_rect.right - 10, self.dialogue_box_rect.bottom - 10),
+                           (self.dialogue_box_rect.right - 10, self.dialogue_box_rect.bottom - corner_size), 3)
+            pygame.draw.line(screen, (100, 149, 237), 
+                           (self.dialogue_box_rect.right - 10, self.dialogue_box_rect.bottom - 10),
+                           (self.dialogue_box_rect.right - corner_size, self.dialogue_box_rect.bottom - 10), 3)
     
     def _draw_speaker(self, screen: pygame.Surface):
         """绘制说话者"""

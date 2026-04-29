@@ -5,7 +5,7 @@
 """
 
 import pygame
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Tuple
 from .base_state import BaseState
 
 
@@ -142,13 +142,31 @@ class InventoryState(BaseState):
                            hover=back_hover)
     
     def _draw_fragment_slots(self, screen: pygame.Surface):
-        """绘制碎片槽位"""
+        """绘制精美的碎片槽位"""
         for i, slot_rect in enumerate(self.fragment_slots):
+            is_hovered = self.is_hovered(slot_rect)
+            
             if i < len(self.collected_fragments):
                 fragment = self.collected_fragments[i]
                 
-                pygame.draw.rect(screen, (255, 215, 0, 150), slot_rect, border_radius=10)
-                pygame.draw.rect(screen, (200, 170, 0), slot_rect, 3, border_radius=10)
+                if is_hovered:
+                    glow_rect = pygame.Rect(
+                        slot_rect.x - 5,
+                        slot_rect.y - 5,
+                        slot_rect.width + 10,
+                        slot_rect.height + 10
+                    )
+                    self.draw_glow_effect(screen, glow_rect, (255, 215, 0), intensity=8)
+                
+                slot_surface = pygame.Surface((slot_rect.width, slot_rect.height), pygame.SRCALPHA)
+                self.draw_gradient_rect(slot_surface, 
+                                       pygame.Rect(0, 0, slot_rect.width, slot_rect.height),
+                                       (255, 248, 200), (255, 215, 0), vertical=True)
+                
+                pygame.draw.rect(slot_surface, (218, 165, 32), 
+                              (0, 0, slot_rect.width, slot_rect.height), 3, border_radius=10)
+                
+                screen.blit(slot_surface, (slot_rect.x, slot_rect.y))
                 
                 if fragment['image']:
                     scaled_image = pygame.transform.scale(
@@ -160,25 +178,39 @@ class InventoryState(BaseState):
                 if 'tiny' in self.config.fonts:
                     seq_text = str(fragment['data'].get('sequence', i + 1))
                     seq_surface = self.config.fonts['tiny'].render(seq_text, True, (139, 69, 19))
-                    seq_rect = seq_surface.get_rect(
-                        center=(slot_rect.centerx, slot_rect.bottom + 20)
+                    
+                    seq_bg_rect = pygame.Rect(
+                        slot_rect.centerx - 15,
+                        slot_rect.bottom + 5,
+                        30,
+                        25
                     )
+                    pygame.draw.rect(screen, (255, 248, 200), seq_bg_rect, border_radius=5)
+                    pygame.draw.rect(screen, (218, 165, 32), seq_bg_rect, 2, border_radius=5)
+                    
+                    seq_rect = seq_surface.get_rect(center=seq_bg_rect.center)
                     screen.blit(seq_surface, seq_rect)
             else:
-                pygame.draw.rect(screen, (180, 180, 180, 150), slot_rect, border_radius=10)
-                pygame.draw.rect(screen, (120, 120, 120), slot_rect, 3, border_radius=10)
+                empty_slot_surface = pygame.Surface((slot_rect.width, slot_rect.height), pygame.SRCALPHA)
+                self.draw_gradient_rect(empty_slot_surface, 
+                                   pygame.Rect(0, 0, slot_rect.width, slot_rect.height),
+                                   (220, 220, 230), (180, 180, 190), vertical=True)
+                
+                pygame.draw.rect(empty_slot_surface, (150, 150, 160), 
+                              (0, 0, slot_rect.width, slot_rect.height), 3, border_radius=10)
+                
+                screen.blit(empty_slot_surface, (slot_rect.x, slot_rect.y))
                 
                 if 'tiny' in self.config.fonts:
                     empty_text = '?'
-                    empty_surface = self.config.fonts['tiny'].render(empty_text, True, (100, 100, 100))
+                    empty_surface = self.config.fonts['tiny'].render(empty_text, True, (120, 120, 130))
                     empty_rect = empty_surface.get_rect(center=slot_rect.center)
                     screen.blit(empty_surface, empty_rect)
     
     def _draw_detail_panel(self, screen: pygame.Surface):
-        """绘制详情面板"""
+        """绘制精美的详情面板"""
         if self.detail_panel_rect:
-            pygame.draw.rect(screen, (240, 240, 240), self.detail_panel_rect, border_radius=15)
-            pygame.draw.rect(screen, (100, 100, 100), self.detail_panel_rect, 3, border_radius=15)
+            self.draw_panel(screen, self.detail_panel_rect, style='gold', alpha=240)
             
             if self.selected_fragment:
                 fragment = self.selected_fragment
@@ -186,48 +218,131 @@ class InventoryState(BaseState):
                 
                 if 'small' in self.config.fonts:
                     panel_title = self.config.fonts['small'].render(
-                        '碎片详情', True, (70, 70, 120)
+                        '碎片详情', True, (139, 69, 19)
                     )
                     screen.blit(panel_title, 
-                               (self.detail_panel_rect.x + 20, self.detail_panel_rect.y + 20))
+                               (self.detail_panel_rect.x + 25, self.detail_panel_rect.y + 20))
+                
+                image_bg_rect = pygame.Rect(
+                    self.detail_panel_rect.centerx - 55,
+                    self.detail_panel_rect.y + 60,
+                    110,
+                    110
+                )
+                
+                image_bg_surface = pygame.Surface((110, 110), pygame.SRCALPHA)
+                self.draw_gradient_rect(image_bg_surface, 
+                                       pygame.Rect(0, 0, 110, 110),
+                                       (255, 248, 220), (255, 215, 0), vertical=True)
+                pygame.draw.rect(image_bg_surface, (218, 165, 32), 
+                              (0, 0, 110, 110), 3, border_radius=10)
+                screen.blit(image_bg_surface, (image_bg_rect.x, image_bg_rect.y))
                 
                 if fragment['image']:
                     scaled_image = pygame.transform.scale(
-                        fragment['image'], (100, 100)
+                        fragment['image'], (90, 90)
                     )
                     image_rect = scaled_image.get_rect(
                         centerx=self.detail_panel_rect.centerx,
-                        top=self.detail_panel_rect.y + 70
+                        centery=image_bg_rect.centery
                     )
                     screen.blit(scaled_image, image_rect)
                 
                 if 'tiny' in self.config.fonts:
+                    separator_rect = pygame.Rect(
+                        self.detail_panel_rect.x + 20,
+                        self.detail_panel_rect.y + 185,
+                        self.detail_panel_rect.width - 40,
+                        2
+                    )
+                    separator_surface = pygame.Surface((separator_rect.width, separator_rect.height), pygame.SRCALPHA)
+                    self.draw_gradient_rect(separator_surface,
+                                           pygame.Rect(0, 0, separator_rect.width, separator_rect.height),
+                                           (218, 165, 32, 50), (218, 165, 32, 255), (218, 165, 32, 50),
+                                           vertical=False)
+                    screen.blit(separator_surface, (separator_rect.x, separator_rect.y))
+                    
                     name_text = fragment_data.get('name', '未知碎片')
                     name_surface = self.config.fonts['tiny'].render(
-                        name_text, True, (50, 50, 50)
+                        name_text, True, (139, 69, 19)
                     )
                     screen.blit(name_surface, 
-                               (self.detail_panel_rect.x + 20, self.detail_panel_rect.y + 190))
+                               (self.detail_panel_rect.x + 25, self.detail_panel_rect.y + 200))
                     
                     desc_text = fragment_data.get('description', '')
                     self._draw_wrapped_text(screen, desc_text,
-                                           (self.detail_panel_rect.x + 20, self.detail_panel_rect.y + 220),
-                                           self.detail_panel_rect.width - 40,
-                                           'tiny', (80, 80, 80))
+                                           (self.detail_panel_rect.x + 25, self.detail_panel_rect.y + 230),
+                                           self.detail_panel_rect.width - 50,
+                                           'tiny', (100, 80, 60))
+                    
+                    content_label = self.config.fonts['tiny'].render(
+                        '记忆内容：', True, (139, 69, 19)
+                    )
+                    screen.blit(content_label,
+                               (self.detail_panel_rect.x + 25, self.detail_panel_rect.y + 310))
                     
                     content_text = fragment_data.get('content', '')
                     self._draw_wrapped_text(screen, content_text,
-                                           (self.detail_panel_rect.x + 20, self.detail_panel_rect.y + 300),
-                                           self.detail_panel_rect.width - 40,
+                                           (self.detail_panel_rect.x + 25, self.detail_panel_rect.y + 335),
+                                           self.detail_panel_rect.width - 50,
                                            'tiny', (50, 50, 50))
             else:
                 if 'tiny' in self.config.fonts:
                     hint_text = '点击碎片查看详情'
                     hint_surface = self.config.fonts['tiny'].render(
-                        hint_text, True, (100, 100, 100)
+                        hint_text, True, (150, 120, 80)
                     )
                     hint_rect = hint_surface.get_rect(center=self.detail_panel_rect.center)
                     screen.blit(hint_surface, hint_rect)
+    
+    def draw_gradient_rect(self, screen: pygame.Surface, rect: pygame.Rect,
+                          start_color: Tuple[int, int, int],
+                          mid_color: Tuple[int, int, int] = None,
+                          end_color: Tuple[int, int, int] = None,
+                          vertical: bool = True):
+        """绘制三色渐变矩形"""
+        x, y, width, height = rect
+        
+        if mid_color is None and end_color is None:
+            super().draw_gradient_rect(screen, rect, start_color, end_color or start_color, vertical)
+            return
+        
+        if mid_color is None:
+            mid_color = start_color
+        
+        if end_color is None:
+            end_color = mid_color
+        
+        if vertical:
+            for i in range(height):
+                if i < height // 2:
+                    ratio = i / (height // 2) if height // 2 > 0 else 0
+                    color = tuple(
+                        int(start_color[j] + ratio * (mid_color[j] - start_color[j]))
+                        for j in range(3)
+                    )
+                else:
+                    ratio = (i - height // 2) / (height // 2) if height // 2 > 0 else 0
+                    color = tuple(
+                        int(mid_color[j] + ratio * (end_color[j] - mid_color[j]))
+                        for j in range(3)
+                    )
+                pygame.draw.line(screen, color, (x, y + i), (x + width, y + i))
+        else:
+            for i in range(width):
+                if i < width // 2:
+                    ratio = i / (width // 2) if width // 2 > 0 else 0
+                    color = tuple(
+                        int(start_color[j] + ratio * (mid_color[j] - start_color[j]))
+                        for j in range(3)
+                    )
+                else:
+                    ratio = (i - width // 2) / (width // 2) if width // 2 > 0 else 0
+                    color = tuple(
+                        int(mid_color[j] + ratio * (end_color[j] - mid_color[j]))
+                        for j in range(3)
+                    )
+                pygame.draw.line(screen, color, (x + i, y), (x + i, y + height))
     
     def _draw_wrapped_text(self, screen: pygame.Surface, text: str, position: tuple, 
                            max_width: int, size: str, color: tuple):

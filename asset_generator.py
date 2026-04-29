@@ -105,7 +105,7 @@ class AssetGenerator:
                 'name': '记忆核心',
                 'description': '所有记忆汇聚之处，真相即将揭晓。',
                 'background_color': self.config.ROOM_BACKGROUND_COLORS['final'],
-                'exits': [],
+                'exits': ['secret'],
                 'fragments': ['fragment_6'],
                 'puzzles': ['puzzle_sequence_final'],
                 'clues': ['clue_final_1']
@@ -349,7 +349,7 @@ class AssetGenerator:
                 'name': '通往时间长廊的门',
                 'from_room': 'entry',
                 'to_room': 'hall',
-                'position': (900, 300),
+                'position': (1000, 300),
                 'locked': False,
                 'description': '一扇古老的木门，通向时间长廊。'
             },
@@ -361,39 +361,87 @@ class AssetGenerator:
                 'locked': False,
                 'description': '藏着无数知识的门。'
             },
+            'door_library_entry': {
+                'name': '返回入口大厅的门',
+                'from_room': 'library',
+                'to_room': 'entry',
+                'position': (100, 300),
+                'locked': False,
+                'description': '返回入口大厅的门。'
+            },
             'door_library_garden': {
                 'name': '通往花园的门',
                 'from_room': 'library',
                 'to_room': 'garden',
-                'position': (900, 350),
+                'position': (1000, 350),
                 'locked': False,
                 'description': '通往记忆花园的玻璃门。'
+            },
+            'door_garden_library': {
+                'name': '返回图书馆的门',
+                'from_room': 'garden',
+                'to_room': 'library',
+                'position': (100, 350),
+                'locked': False,
+                'description': '返回图书馆的门。'
             },
             'door_garden_hall': {
                 'name': '通往长廊的门',
                 'from_room': 'garden',
                 'to_room': 'hall',
-                'position': (100, 350),
+                'position': (1000, 350),
                 'locked': False,
                 'description': '从花园通往长廊的木门。'
+            },
+            'door_hall_entry': {
+                'name': '返回入口大厅的门',
+                'from_room': 'hall',
+                'to_room': 'entry',
+                'position': (100, 300),
+                'locked': False,
+                'description': '返回入口大厅的门。'
+            },
+            'door_hall_garden': {
+                'name': '通往记忆花园的门',
+                'from_room': 'hall',
+                'to_room': 'garden',
+                'position': (550, 350),
+                'locked': False,
+                'description': '通往记忆花园的门。'
             },
             'door_hall_secret': {
                 'name': '通往秘密密室的门',
                 'from_room': 'hall',
                 'to_room': 'secret',
-                'position': (900, 350),
+                'position': (1000, 350),
                 'locked': True,
                 'password': '1842',
                 'description': '需要密码才能打开的神秘之门。'
+            },
+            'door_secret_hall': {
+                'name': '返回时间长廊的门',
+                'from_room': 'secret',
+                'to_room': 'hall',
+                'position': (100, 350),
+                'locked': False,
+                'description': '返回时间长廊的门。'
             },
             'door_secret_final': {
                 'name': '通往记忆核心的门',
                 'from_room': 'secret',
                 'to_room': 'final',
-                'position': (600, 350),
+                'position': (1000, 350),
                 'locked': True,
                 'requires_fragments': 5,
                 'description': '需要收集足够记忆碎片才能打开。'
+            },
+            'door_final_secret': {
+                'name': '返回秘密密室的门',
+                'from_room': 'final',
+                'to_room': 'secret',
+                'position': (100, 350),
+                'locked': False,
+                'description': '返回秘密密室的门。'
             }
         }
         
